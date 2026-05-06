@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: .
+      # Path relative to the context (root)
+      dockerfile: src/backend/dockerfile 
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    env_file:
+      - .env
+
+  frontend:
+    build:
+      context: ./src/frontend
+      # Path relative to the frontend context
+      dockerfile: dockerfile 
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
